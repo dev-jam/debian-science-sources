@@ -1,0 +1,39 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: titta
+Upstream-Contact: Marcus Nyström <marcus.nystrom@humlab.lu.se>
+Source: https://pypi.org/project/titta/
+Comment: The PyPI sdist titta-2.2.2.tar.gz, used unchanged as the orig
+ tarball. Its LICENSE.md and titta/version.py say Creative Commons
+ Attribution 4.0. The authors meant MIT: Diederick Niehorster, who
+ develops Titta together with Marcus Nyström, corrected LICENSE.md in
+ upstream commit b6a0563 (2025-12-15, "license under MIT, not CC-BY,
+ which is strange for code") and confirmed to Bob Rosbag that CC BY 4.0
+ was a mistake. debian/patches/mit-license.patch applies that correction.
+ The year and holder are those of the corrected LICENSE.md.
+
+Files: *
+Copyright: 2017-2025 Marcus Nyström
+License: Expat
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: Expat
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

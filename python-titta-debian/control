@@ -1,0 +1,29 @@
+Source: python-titta
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+ python3-websocket <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://github.com/marcus-nystrom/Titta
+Vcs-Browser: https://github.com/marcus-nystrom/Titta
+Rules-Requires-Root: no
+Testsuite: autopkgtest-pkg-python
+
+Package: python3-titta
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: toolbox for Tobii eye trackers in Python, with PsychoPy integration
+ Titta is an alternative to using the eye tracking functionality already
+ available in PsychoPy (through ioHub). Instead of the general interface
+ ioHub provides to many eye trackers, Titta is specifically designed to
+ offer full access to the functionality of Tobii eye trackers, has an
+ intuitive participant setup and calibration interface, and includes
+ scripts for analysis of eye-tracking data.

@@ -1,0 +1,4 @@
+version=4
+opts="searchmode=plain" \
+  https://pypi.org/simple/titta/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/titta-(\d[\d.]*)\.tar\.gz

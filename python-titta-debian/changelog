@@ -1,0 +1,13 @@
+python-titta (2.2.2-1+devjam2) trixie; urgency=medium
+
+  * Local build of upstream release 2.2.2 for Debian trixie, from the
+    PyPI sdist. The version sorts above the earlier local repack of the
+    wheel (2.2.2-1+devjam1), which this source package replaces.
+  * mit-license.patch: MIT instead of CC BY 4.0, the correction upstream
+    made after the release (b6a0563), also in the package metadata.
+  * Built from the release, not from upstream master: master has a bug in
+    binocular calibration that 2.2.2 does not have.
+  * Import test at build time; upstream has no tests.
+  * Install README.md.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Mon, 07 Dec 2026 23:50:00 +0100
