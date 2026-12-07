@@ -1,0 +1,42 @@
+#!/usr/bin/python3
+# Copyright (C) 2026 Bob Rosbag <debian@bobrosbag.nl>
+# SPDX-License-Identifier: Expat
+"""Run upstream's example/I2MC_example.py on its example data and check
+that fixations were found in every trial.
+
+Usage: run-example <upstream example dir> <scratch dir>
+
+The example catches errors per file and goes on, so its exit status alone
+proves nothing: this script counts the trials in the fixation file it
+writes. The example is copied to the scratch directory first, because it
+writes its output next to itself.
+"""
+
+import os
+import runpy
+import shutil
+import sys
+
+import pandas as pd
+
+src, work = sys.argv[1], sys.argv[2]
+shutil.rmtree(work, ignore_errors=True)
+shutil.copytree(src, work)
+os.environ["MPLBACKEND"] = "Agg"
+sys.path.insert(0, work)
+runpy.run_path(os.path.join(work, "I2MC_example.py"), run_name="__main__")
+
+expected = set()
+data = os.path.join(work, "example_data")
+for participant in sorted(os.listdir(data)):
+    for trial in os.listdir(os.path.join(data, participant)):
+        expected.add((participant, os.path.splitext(trial)[0]))
+
+fix = pd.read_csv(os.path.join(work, "output", "allfixations.txt"), sep="\t",
+                  dtype={"participant": str, "trial": str})
+found = set(zip(fix["participant"], fix["trial"]))
+missing = sorted(expected - found)
+print(f"run-example: {len(fix)} fixations in {len(found)} of "
+      f"{len(expected)} trials")
+if not expected or missing:
+    sys.exit(f"run-example: no fixations for {missing or 'any trial'}")

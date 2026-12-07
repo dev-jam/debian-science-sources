@@ -1,0 +1,3 @@
+Test-Command: debian/tests/run-example example "$AUTOPKGTEST_TMP/example"
+Depends: @
+Restrictions: allow-stderr

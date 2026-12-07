@@ -1,0 +1,7 @@
+version=4
+# The release tags of dcnieho/I2MC_Python (vX.Y.Z). The GitHub tarball has
+# the example and its data, which debian/rules runs as a test; the PyPI
+# sdist has neither.
+opts="filenamemangle=s%(?:.*?)?v(\d[\d.]*)\.tar\.gz%python-i2mc-$1.tar.gz%" \
+  https://github.com/dcnieho/I2MC_Python/tags \
+  (?:.*?/)?v(\d[\d.]*)\.tar\.gz

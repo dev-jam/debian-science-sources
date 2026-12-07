@@ -35,6 +35,7 @@ Source packages and their versions:
 | `pyalsaaudio` | 0.11.0-2+devjam1 |
 | `pyqt-code-editor` | 1.2.0-0+devjam1 |
 | `python-fileinspector` | 1.0.2-0+devjam1 |
+| `python-i2mc` | 2.2.8-1+devjam2 |
 | `python-mediadecoder` | 0.2.3-0+devjam1 |
 | `python-pseudorandom` | 0.3.2-0+devjam1 |
 | `python-pygaze` | 0.8.8-0+devjam2 |

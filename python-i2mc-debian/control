@@ -1,0 +1,36 @@
+Source: python-i2mc
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-matplotlib <!nocheck>,
+ python3-numpy <!nocheck>,
+ python3-pandas <!nocheck>,
+ python3-scipy <!nocheck>,
+ python3-setuptools,
+Standards-Version: 4.7.2
+Homepage: https://github.com/dcnieho/I2MC_Python
+Vcs-Browser: https://github.com/dcnieho/I2MC_Python
+Rules-Requires-Root: no
+
+Package: python3-i2mc
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: noise-robust fixation classification for eye-tracking data (I2MC)
+ I2MC (identification by 2-means clustering) classifies fixations in
+ eye-tracking data. It was designed for data across a wide range of noise
+ levels and with periods of data loss: it interpolates short gaps, runs a
+ moving-window 2-means clustering on the gaze position of one or both eyes
+ (also on downsampled data) and takes the fixations from the clustering
+ weights, then merges and trims them.
+ .
+ This is the Python version by Jonathan van Leeuwen and Diederick
+ Niehorster of the algorithm of Hessels, Niehorster, Kemner and Hooge
+ (2017), Behavior Research Methods 49(5):1802-1823. The module also has a
+ plot function for gaze data with the fixations found.

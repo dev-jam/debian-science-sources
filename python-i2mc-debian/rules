@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = i2mc
+# Upstream has no test suite. Instead, run its example script on its own
+# example data (Tobii TX300, two participants, five trials each) and check
+# that fixations were found in every trial.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = PYTHONPATH={build_dir} {interpreter} \
+	{dir}/debian/tests/run-example {dir}/example {home_dir}/example
+
+%:
+	dh $@ --buildsystem=pybuild
