@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = rtcqs
+# Upstream has no tests; import the module instead.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c "import rtcqs"
+
+%:
+	dh $@ --buildsystem=pybuild

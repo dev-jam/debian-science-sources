@@ -1,0 +1,3 @@
+# Upstream ships no manual pages for its two programs.
+python3-rtcqs: no-manual-page [usr/bin/rtcqs]
+python3-rtcqs: no-manual-page [usr/bin/rtcqs_gui]

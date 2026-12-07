@@ -1,0 +1,31 @@
+Source: python-rtcqs
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+Standards-Version: 4.7.2
+Homepage: https://codeberg.org/rtcqs/rtcqs
+Vcs-Browser: https://codeberg.org/rtcqs/rtcqs
+Rules-Requires-Root: no
+Testsuite: autopkgtest-pkg-python
+
+Package: python3-rtcqs
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: Linux audio performance analyzer
+ rtcqs checks a Linux system for settings that can hurt real-time audio
+ performance and says what to change. It checks, among others, the audio
+ group and rtprio limit, the CPU frequency governor, SMT, the kernel
+ configuration (high-resolution timers, tickless, PREEMPT_RT), the CPU
+ mitigations, swappiness, filesystems, IRQ threading and power management.
+ It is inspired by realtimeconfigquickscan.
+ .
+ rtcqs is the command line program; rtcqs_gui shows the same checks in a
+ FreeSimpleGUI window.
