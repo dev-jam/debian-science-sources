@@ -48,6 +48,7 @@ Source packages and their versions:
 | `python-rusocsci` | 0.9.2-2+devjam2 |
 | `python-titta` | 2.2.2-1+devjam2 |
 | `python-tree-sitter` | 0.27.0-0+devjam1 |
+| `python-tree-sitter-html` | 0.23.2-0+devjam2 |
 | `qdatamatrix` | 0.1.35-0+devjam1 |
 | `screeninfo` | 0.8.1-0+devjam2 |
 
