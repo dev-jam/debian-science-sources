@@ -1,0 +1,39 @@
+Source: python-bioread
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-docopt <!nocheck>,
+ python3-h5py <!nocheck>,
+ python3-hatchling,
+ python3-numpy <!nocheck>,
+ python3-pytest <!nocheck>,
+ python3-scipy <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://github.com/uwmadison-chm/bioread
+Vcs-Browser: https://github.com/uwmadison-chm/bioread
+Rules-Requires-Root: no
+
+Package: python3-bioread
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Suggests:
+ python3-h5py,
+ python3-scipy,
+Description: read BIOPAC AcqKnowledge physiology data files
+ bioread reads the .acq files of BIOPAC's AcqKnowledge software, both
+ compressed and uncompressed and from old to current versions of the
+ format: channels with their samples, sampling rates and units, event
+ markers and the journal. The Python module gives the data as NumPy
+ arrays.
+ .
+ The package also contains command line programs: acq_info and
+ acq_layout describe a file, acq_markers lists its markers, and acq2txt,
+ acq2mat and acq2hdf5 convert it to text, MATLAB or HDF5. acq2mat needs
+ python3-scipy and acq2hdf5 needs python3-h5py.

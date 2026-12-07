@@ -1,0 +1,62 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: bioread
+Upstream-Contact: Nate Vack <njvack@wisc.edu>
+Source: https://pypi.org/project/bioread/
+Comment: The PyPI sdist bioread-2025.5.2.tar.gz, used unchanged as the orig
+ tarball. Its bioread/ tree is identical to the GitHub tarball of tag
+ v2025.05.02; the sdist also has PKG-INFO and a CLAUDE.md.
+ .
+ COPYRIGHT and the source files say "Copyright (c) 2025 Board of Regents
+ of the University of Wisconsin System", LICENSE says 2022; both years
+ are given below. Written by Nate Vack with research from John Ollinger
+ (COPYRIGHT).
+
+Files: *
+Copyright: 2022-2025 Board of Regents of the University of Wisconsin System
+License: Expat
+
+Files: notes/acqknowledge_file_structure.pdf
+Copyright: 2017 Mike Davison
+License: GPL-3+
+Comment: The document itself states its licence, and also says "THIS
+ DOCUMENT IS WORK IN PROGRESS. NOT FOR GENERAL DISTRIBUTION." Upstream
+ distributes it in the repository and the sdist; it is a Word export
+ without a source document. It is in the orig tarball only and is not
+ installed in the binary package.
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: Expat
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy of
+ this software and associated documentation files (the "Software"), to deal in
+ the Software without restriction, including without limitation the rights to
+ use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ of the Software, and to permit persons to whom the Software is furnished to do
+ so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

@@ -34,6 +34,7 @@ Source packages and their versions:
 | `psychopy` | 2027.1.0~git20261126.958ba8f-0+devjam2 |
 | `pyalsaaudio` | 0.11.0-2+devjam1 |
 | `pyqt-code-editor` | 1.2.0-0+devjam1 |
+| `python-bioread` | 2025.5.2-2+devjam2 |
 | `python-fileinspector` | 1.0.2-0+devjam1 |
 | `python-i2mc` | 2.2.8-1+devjam2 |
 | `python-mediadecoder` | 0.2.3-0+devjam1 |

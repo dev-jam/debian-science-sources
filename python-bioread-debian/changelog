@@ -1,0 +1,14 @@
+python-bioread (2025.5.2-2+devjam2) trixie; urgency=medium
+
+  * Local build of upstream release 2025.5.2 for Debian trixie, from the
+    PyPI sdist. The version sorts above the earlier local repack of the
+    wheel (2025.5.2-2+devjam1), which this source package replaces.
+  * no-pytest-runtime-dependency.patch: pyproject.toml lists pytest as a
+    runtime dependency, but only the test suite uses it.
+  * Run the upstream test suite at build time and as an autopkgtest.
+  * Suggest python3-scipy and python3-h5py, which acq2mat and acq2hdf5
+    need (upstream's extras "mat" and "hdf5").
+  * Install README.md, the file format notes and the API example.
+    Not the upstream CHANGELOG, which stops at 2.1.2.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Mon, 07 Dec 2026 19:30:00 +0100

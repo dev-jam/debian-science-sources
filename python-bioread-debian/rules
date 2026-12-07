@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = bioread
+# The tests and their data are in test/, outside the module; pytest runs
+# them from the build directory against the built module.
+export PYBUILD_TEST_ARGS = -p no:cacheprovider {dir}/test
+
+%:
+	dh $@ --buildsystem=pybuild
+
+# CHANGELOG stops at 2.1.2; dh_installchangelogs would install it
+# as the upstream changelog of 2025.5.2.
+execute_after_dh_installchangelogs:
+	rm -f debian/python3-bioread/usr/share/doc/python3-bioread/changelog

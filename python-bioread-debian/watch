@@ -1,0 +1,6 @@
+version=4
+# PyPI's simple index (the sdist has the tests and their data, like the
+# GitHub tarball of tag v<YYYY.MM.DD>, whose version is not normalised).
+opts="searchmode=plain" \
+  https://pypi.org/simple/bioread/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/bioread-(\d[\d.]*)\.tar\.gz

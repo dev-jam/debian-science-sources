@@ -1,0 +1,19 @@
+Description: Drop pytest from the runtime dependencies
+ pyproject.toml lists pytest under [project] dependencies, so dh_python3
+ would make python3-bioread depend on python3-pytest. The module does not
+ import pytest; only the test suite in test/ does, and it is a build
+ dependency here (<!nocheck>).
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-12-07
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -11,7 +11,6 @@
+ dependencies = [
+     "docopt>=0.6.1",
+     "numpy>=2.2.3",
+-    "pytest>=8.3.4",
+ ]
+ 
+ [project.optional-dependencies]

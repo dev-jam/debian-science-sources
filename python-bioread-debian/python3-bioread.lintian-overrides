@@ -1,0 +1,8 @@
+# Upstream ships no manual pages for its command line programs; each
+# prints its usage with --help.
+python3-bioread: no-manual-page [usr/bin/acq2hdf5]
+python3-bioread: no-manual-page [usr/bin/acq2mat]
+python3-bioread: no-manual-page [usr/bin/acq2txt]
+python3-bioread: no-manual-page [usr/bin/acq_info]
+python3-bioread: no-manual-page [usr/bin/acq_layout]
+python3-bioread: no-manual-page [usr/bin/acq_markers]
