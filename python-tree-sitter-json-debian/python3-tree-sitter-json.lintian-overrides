@@ -1,0 +1,3 @@
+# The module calls only PyCapsule_New, which the Python interpreter
+# provides; it uses nothing from libc, so it has no DT_NEEDED entries.
+python3-tree-sitter-json: shared-library-lacks-prerequisites [usr/lib/python3/dist-packages/tree_sitter_json/_binding.abi3.so]
