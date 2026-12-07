@@ -1,0 +1,28 @@
+Source: python-tree-sitter-toml
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all-dev,
+ python3-setuptools,
+ python3-wheel,
+Standards-Version: 4.7.2
+Homepage: https://github.com/tree-sitter-grammars/tree-sitter-toml
+Vcs-Browser: https://github.com/tree-sitter-grammars/tree-sitter-toml
+Rules-Requires-Root: no
+
+Package: python3-tree-sitter-toml
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+Description: TOML grammar for tree-sitter
+ Tree-sitter is a parser generator and incremental parsing library. This
+ module contains the compiled TOML grammar and its query files; load it
+ with the Python bindings (python3-tree-sitter):
+ .
+   Parser(Language(tree_sitter_toml.language()))
