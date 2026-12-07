@@ -28,15 +28,12 @@ W2D=$here/scripts/wheel2deb.sh
 # Not here (2026-12-08): python3-expyriment, now the source package
 # python-expyriment-debian (commit e925e44 of smathot/expyriment, the
 # source of OpenSesame's 0.10.0+opensesame2 wheel).
+# Not here (2026-12-08): python3-tree-sitter and the six grammars
+# python3-tree-sitter-{html,javascript,json,python,toml,yaml}, now the
+# source packages python-tree-sitter-debian (0.27.0) and
+# python-tree-sitter-<grammar>-debian.
 # wheel|version|package|deb version|extra Depends|options (VAR=value ...)
 TABLE='
-tree-sitter|0.26.1|python3-tree-sitter|0.26.1-0+devjam1||LICENSE_ID=Expat
-tree-sitter-html|0.23.2|python3-tree-sitter-html|0.23.2-0+devjam1||
-tree-sitter-javascript|0.25.0|python3-tree-sitter-javascript|0.25.0-0+devjam1||
-tree-sitter-json|0.24.8|python3-tree-sitter-json|0.24.8-0+devjam1||
-tree-sitter-python|0.25.0|python3-tree-sitter-python|0.25.0-0+devjam1||
-tree-sitter-toml|0.7.0|python3-tree-sitter-toml|0.7.0-0+devjam1||
-tree-sitter-yaml|0.7.2|python3-tree-sitter-yaml|0.7.2-0+devjam1||
 ruff|0.17.6|ruff|0.17.6-0+devjam1|libgcc-s1|DROP=ruff/
 fastnumbers|5.2.0|python3-fastnumbers|5.2.0-0+devjam1|libstdc++6 (>= 5), libgcc-s1|DROP=cpp
 psychtoolbox|3.0.22.2|python3-psychtoolbox|3.0.22.2-0+devjam2|python3-numpy|LICENSE_ID=Expat

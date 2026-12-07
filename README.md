@@ -15,7 +15,7 @@ kept separately.
 | --- | --- |
 | `<source>-debian/` | the `debian/` directory of one source package; unpack the upstream tarball and copy this directory into it as `debian/` |
 | `scripts/build-src.sh` | builds one source package with sbuild for trixie and runs lintian |
-| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, such as tree-sitter, ruff, fastnumbers, psychtoolbox, ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
+| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, such as ruff, fastnumbers, psychtoolbox, ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
 | `scripts/chroot-tests/` | install tests in a clean trixie chroot (mmdebstrap, unshare mode, no root) |
 | `scripts/step5/` | a test experiment for the PsychoPy backend |
 | `scripts/check-pydeps` | checks a Python dependency closure against apt |
