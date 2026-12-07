@@ -1,0 +1,30 @@
+Source: python-freesimplegui
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+ python3-tk <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://github.com/spyoungtech/FreeSimpleGui
+Vcs-Browser: https://github.com/spyoungtech/FreeSimpleGui
+Rules-Requires-Root: no
+Testsuite: autopkgtest-pkg-python
+
+Package: python3-freesimplegui
+Architecture: all
+Depends:
+ python3-tk,
+ ${misc:Depends},
+ ${python3:Depends},
+Description: simple Python GUI framework on top of tkinter
+ FreeSimpleGUI wraps tkinter in a simpler interface: a window is a list of
+ rows of elements (text, inputs, buttons, lists, graphs and more), read in
+ an event loop. It is a fork of the LGPL-3 licensed PySimpleGUI.
+ .
+ The package also contains the small programs of upstream: fsgmain,
+ fsgver, fsghelp, fsgsettings and fsgissue.

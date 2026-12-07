@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = freesimplegui
+# Upstream's only test opens a window and waits for a click; import the
+# module instead (tkinter needs no display for that).
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c "import FreeSimpleGUI"
+
+%:
+	dh $@ --buildsystem=pybuild

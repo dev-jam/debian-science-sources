@@ -1,0 +1,37 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: FreeSimpleGUI
+Upstream-Contact: Spencer Phillip Young <spencer.young@spyoung.com>
+Source: https://pypi.org/project/FreeSimpleGUI/
+Comment: The PyPI sdist freesimplegui-5.3.0.post1.tar.gz, used unchanged as
+ the orig tarball. NOTICE: "This project was forked from the
+ LGPL3-licensed PySimpleGUI project. All code from PySimpleGUI is
+ copyrighted by the original author(s). Subsequent modifications
+ (effective April 3, 2024) are the Copyright of FreeSimpleGUI (Spencer
+ Phillip Young) and are distributed under the same license terms of the
+ LGPL3, as found in license.txt". NOTICE names no authors and no years
+ for PySimpleGUI; the classifier says LGPLv3 or later. NOTICE also says
+ that 'PySimpleGUI' is a trademark of Satisfice Labs LLC, with which
+ FreeSimpleGUI has no association.
+
+Files: *
+Copyright: the PySimpleGUI authors
+           2024 Spencer Phillip Young
+License: LGPL-3+
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: LGPL-3+
+
+License: LGPL-3+
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License as published by
+ the Free Software Foundation; either version 3 of the License, or (at
+ your option) any later version.
+ .
+ This library is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser
+ General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 3 can be found in "/usr/share/common-licenses/LGPL-3".

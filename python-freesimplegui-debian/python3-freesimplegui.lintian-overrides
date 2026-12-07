@@ -1,0 +1,6 @@
+# Upstream ships no manual pages for its programs.
+python3-freesimplegui: no-manual-page [usr/bin/fsghelp]
+python3-freesimplegui: no-manual-page [usr/bin/fsgissue]
+python3-freesimplegui: no-manual-page [usr/bin/fsgmain]
+python3-freesimplegui: no-manual-page [usr/bin/fsgsettings]
+python3-freesimplegui: no-manual-page [usr/bin/fsgver]
