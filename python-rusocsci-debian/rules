@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = rusocsci
+# Upstream has only setup.py; build it through PEP 517 (setuptools'
+# fallback backend) instead of the deprecated "setup.py install".
+export PYBUILD_SYSTEM = pyproject
+# Upstream has no tests, and the modules talk to a serial device only when
+# an object is made; import them and check the version.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c \
+	"import rusocsci, rusocsci.buttonbox, rusocsci.extended, rusocsci.joystick, rusocsci.utils; assert rusocsci.__version__ == '$(DEB_VERSION_UPSTREAM)', rusocsci.__version__"
+
+include /usr/share/dpkg/pkg-info.mk
+
+%:
+	dh $@ --buildsystem=pybuild

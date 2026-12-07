@@ -1,0 +1,6 @@
+version=4
+# The release tags of wilberth/RuSocSci (vX.Y.Z); PyPI has had only wheels
+# since 0.7.9.
+opts="filenamemangle=s%(?:.*?)?v(\d[\d.]*)\.tar\.gz%python-rusocsci-$1.tar.gz%" \
+  https://github.com/wilberth/RuSocSci/tags \
+  (?:.*?/)?v(\d[\d.]*)\.tar\.gz
