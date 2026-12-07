@@ -1,0 +1,26 @@
+Source: python-pipewire
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ pybuild-plugin-pyproject,
+ python3-all,
+Standards-Version: 4.7.2
+Homepage: https://github.com/pablodz/pipewire_python
+Vcs-Browser: https://github.com/pablodz/pipewire_python
+Rules-Requires-Root: no
+Testsuite: autopkgtest-pkg-python
+
+Package: python3-pipewire
+Architecture: all
+Depends:
+ pipewire-bin,
+ ${misc:Depends},
+ ${python3:Depends},
+Description: control, play and record audio through PipeWire's commands
+ pipewire_python is a Python interface to PipeWire's command line tools:
+ it lists the nodes, devices and ports (pw-cli), plays and records audio
+ files with pw-cat, and links and unlinks ports with pw-link.

@@ -1,0 +1,4 @@
+version=4
+opts="searchmode=plain" \
+  https://pypi.org/simple/pipewire-python/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/pipewire_python-(\d[\d.]*)\.tar\.gz

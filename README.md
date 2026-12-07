@@ -39,6 +39,7 @@ Source packages and their versions:
 | `python-freesimplegui` | 5.3.0.post1-1+devjam2 |
 | `python-i2mc` | 2.2.8-1+devjam2 |
 | `python-mediadecoder` | 0.2.3-0+devjam1 |
+| `python-pipewire` | 0.2.3-2+devjam2 |
 | `python-pseudorandom` | 0.3.2-0+devjam1 |
 | `python-pygaze` | 0.8.8-0+devjam2 |
 | `python-qnotifications` | 2.0.6-0+devjam1 |

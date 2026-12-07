@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = pipewire_python
+# Upstream's tests talk to a running PipeWire session, which a build
+# chroot does not have; import the modules instead.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c \
+	"import pipewire_python, pipewire_python.controller, pipewire_python.link"
+
+%:
+	dh $@ --buildsystem=pybuild
