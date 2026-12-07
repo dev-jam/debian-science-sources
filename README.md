@@ -35,6 +35,7 @@ Source packages and their versions:
 | `pyalsaaudio` | 0.11.0-2+devjam1 |
 | `pyqt-code-editor` | 1.2.0-0+devjam1 |
 | `python-bioread` | 2025.5.2-2+devjam2 |
+| `python-expyriment` | 0.10.0+opensesame2-0+devjam2 |
 | `python-fileinspector` | 1.0.2-0+devjam1 |
 | `python-freesimplegui` | 5.3.0.post1-1+devjam2 |
 | `python-i2mc` | 2.2.8-1+devjam2 |

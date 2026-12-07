@@ -25,6 +25,9 @@ W2D=$here/scripts/wheel2deb.sh
 
 # Not here (2026-11-27): python3-pyarrow, which debian-fastforward has as a
 # real Debian build (26.0.1-1~ffwd13+u1) and which psychopy only suggests.
+# Not here (2026-12-08): python3-expyriment, now the source package
+# python-expyriment-debian (commit e925e44 of smathot/expyriment, the
+# source of OpenSesame's 0.10.0+opensesame2 wheel).
 # wheel|version|package|deb version|extra Depends|options (VAR=value ...)
 TABLE='
 tree-sitter|0.26.1|python3-tree-sitter|0.26.1-0+devjam1||LICENSE_ID=Expat
@@ -38,14 +41,7 @@ ruff|0.17.6|ruff|0.17.6-0+devjam1|libgcc-s1|DROP=ruff/
 fastnumbers|5.2.0|python3-fastnumbers|5.2.0-0+devjam1|libstdc++6 (>= 5), libgcc-s1|DROP=cpp
 psychtoolbox|3.0.22.2|python3-psychtoolbox|3.0.22.2-0+devjam2|python3-numpy|LICENSE_ID=Expat
 ffpyplayer|4.5.4|python3-ffpyplayer|4.5.4-0+devjam2||LICENSE_ID=LGPL-3
-https://github.com/open-cogsci/opensesame-windows-build-scripts/raw/dfa7f182bba75fdb91aa7a2af7a63f82667e878f/libs/expyriment-0.10.0+opensesame2-py3-none-any.whl#sha256=4ba7fd0e837596b687750bf928789e0c7a500e80befc2c8ff25f6405a26abea3|0.10.0+opensesame2|python3-expyriment|0.10.0+opensesame2-0+devjam1|python3-pygame, python3-opengl, python3-numpy|LICENSE_ID=GPL-3
 '
-# expyriment: the snapshot that OpenSesame's own installers use (Expyriment
-# git e925e44, 2019-12-02, on the way to 1.0). Expyriment 1.0.1 from PyPI
-# does not work with OpenSesame 4.1's xpyriment backend: control.initialize()
-# raises on control.defaults.open_gl (now "opengl"), and coordinates2position
-# and points2vertices were renamed. Its metadata says "GNU GPLv3" (1.0.1:
-# GPL-3.0-or-later). OpenGL is on by default in OpenSesame (expyriment_opengl).
 
 case "${1:-}" in
     -h|--help) sed -n '5,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;

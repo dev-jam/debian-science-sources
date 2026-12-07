@@ -1,0 +1,3 @@
+# Expyriment loads its own copy of GNU FreeFont from the package directory;
+# it differs from the fonts-freefont-ttf files, so no links.
+duplicate-font-file *

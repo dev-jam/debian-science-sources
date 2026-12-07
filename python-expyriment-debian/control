@@ -1,0 +1,34 @@
+Source: python-expyriment
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-numpy <!nocheck>,
+ python3-opengl <!nocheck>,
+ python3-pygame <!nocheck>,
+ python3-setuptools,
+Standards-Version: 4.7.2
+Homepage: https://www.expyriment.org
+Vcs-Browser: https://github.com/smathot/expyriment/tree/sebastiaan_edits
+Rules-Requires-Root: no
+Testsuite: autopkgtest-pkg-python
+
+Package: python3-expyriment
+Architecture: all
+Depends:
+ python3-numpy,
+ ${misc:Depends},
+ ${python3:Depends},
+Description: Python library for cognitive and neuroscientific experiments
+ Expyriment is a platform-independent library for designing and running
+ behavioural and neuroimaging experiments, with stimuli, input/output
+ devices, experiment design and data handling.
+ .
+ This is the snapshot 0.10.0+opensesame2 (Expyriment git 1cb7567 with two
+ compatibility fixes by Sebastiaan Mathôt) that OpenSesame's own
+ installers ship; OpenSesame's xpyriment backend does not work with
+ Expyriment 1.x.

@@ -1,0 +1,86 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Expyriment
+Upstream-Contact: Florian Krause <florian@expyriment.org>, Oliver Lindemann <oliver@expyriment.org>
+Source: https://github.com/smathot/expyriment/tree/sebastiaan_edits
+Comment: The GitHub tarball of commit e925e44 of smathot/expyriment (branch
+ sebastiaan_edits), used unchanged as the orig tarball: Expyriment git
+ 1cb7567 (2019-11-01, 13 commits after release 0.10.0) with two commits
+ by Sebastiaan Mathôt, 2c9e43c "Fix PyGame compatibility check" and
+ e925e44 "Fix pygame dependency version". OpenSesame's installers ship it
+ as the wheel 0.10.0+opensesame2. The source names the authors without a
+ year. The licence is "GNU General Public License v3" (README.md,
+ setup.py, COPYING.txt), without "or later"; Expyriment 1.0 and later
+ are GPL-3.0-or-later.
+
+Files: *
+Copyright: Florian Krause, Oliver Lindemann
+License: GPL-3
+
+Files: expyriment/_fonts/*
+Copyright: 2002-2012, GNU FreeFont contributors
+Comment: GNU FreeFont (expyriment/_fonts/README, AUTHORS, CREDITS); its
+ ChangeLog ends on 2012-04-22. The years are those of Debian's
+ fonts-freefont-ttf for the same period.
+License: GPL-3+ with font exception
+
+Files: expyriment/io/_parallelport/_dlportio.py
+Copyright: Dincer Aydin
+           Mark Hymers <mark.hymers@ynic.york.ac.uk>
+Comment: Based on winioport.py by Dincer Aydin; the file names no year.
+License: winioport
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, version 3 of the License.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-3+ with font exception
+ Free UCS scalable fonts is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License as published
+ by the Free Software Foundation; either version 3 of the License, or
+ (at your option) any later version.
+ .
+ The fonts are distributed in the hope that they will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+ for more details.
+ .
+ As a special exception, if you create a document which uses this font, and
+ embed this font or unaltered portions of this font into the document, this
+ font does not by itself cause the resulting document to be covered by the
+ GNU General Public License. This exception does not however invalidate any
+ other reasons why the document might be covered by the GNU General Public
+ License. If you modify this font, you may extend this exception to your
+ version of the font, but you are not obligated to do so.  If you do not
+ wish to do so, delete this exception statement from your version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: winioport
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files , to deal in the Software
+ without restriction, including without limitation the rights to use, copy,
+ modify, merge, publish,and distribute copies of the Software, and to permit
+ persons to whom the Software is furnished to do so, subject to the following
+ conditions:
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.

@@ -1,0 +1,18 @@
+python-expyriment (0.10.0+opensesame2-0+devjam2) trixie; urgency=medium
+
+  * Local build of the Expyriment snapshot 0.10.0+opensesame2 for Debian
+    trixie, from the GitHub tarball of smathot/expyriment commit e925e44
+    (Expyriment git 1cb7567 with two fixes by Sebastiaan Mathôt), the
+    source of the wheel that OpenSesame's installers ship. The version
+    sorts above the earlier local repack of that wheel
+    (0.10.0+opensesame2-0+devjam1), which this source package replaces.
+  * setup-py-build.patch: setup.py builds with current setuptools (no
+    bdist_wininst) and gets the version 0.10.0+opensesame2 from
+    .release_info, so the modules are the same as in the wheel.
+  * Import test at build time; the upstream test suite needs a display
+    and a person at the keyboard.
+  * Install README.md, and CHANGES.md as the upstream changelog; leave out
+    the Sphinx documentation sources that setup.py installs and, as
+    before, the expyriment command.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 00:25:57 +0100
