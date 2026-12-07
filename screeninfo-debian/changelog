@@ -1,0 +1,53 @@
+screeninfo (0.8.1-0+devjam2) trixie; urgency=medium
+
+  * Local build of upstream release 0.8.1 for Debian trixie, from the
+    PyPI sdist, based on Debian's 0.6.7-1. The version sorts above the
+    earlier local repack of the wheel (0.8.1-0+devjam1), which this source
+    package replaces.
+  * Build with poetry-core (pybuild-plugin-pyproject) and dh-sequence-python3;
+    Standards-Version 4.7.2; Maintainer Bob Rosbag.
+  * Recommend the libraries the module loads at run time: libx11-6 with
+    libxrandr2 or libxinerama1, or libdrm2.
+  * Import test at build time instead of pybuild's default (the sdist has
+    no tests).
+  * Install README.md.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Mon, 07 Dec 2026 19:45:00 +0100
+
+screeninfo (0.6.7-1) unstable; urgency=medium
+
+  [ Debian Janitor ]
+  * Set upstream metadata fields: Bug-Database, Bug-Submit, Repository,
+    Repository-Browse.
+
+  [ Sudip Mukherjee ]
+  * New upstream version 0.6.7
+  * Update Standards-Version to 4.5.1
+
+ -- Sudip Mukherjee <sudipm.mukherjee@gmail.com>  Sat, 02 Jan 2021 23:33:24 +0000
+
+screeninfo (0.6.6-1) unstable; urgency=medium
+
+  * New upstream version 0.6.6
+    - Remove upstream applied patch.
+
+ -- Sudip Mukherjee <sudipm.mukherjee@gmail.com>  Sun, 01 Nov 2020 00:37:01 +0000
+
+screeninfo (0.6.5-2) unstable; urgency=medium
+
+  [ Ondřej Nový ]
+  * d/control: Update Maintainer field with new Debian Python Team
+    contact address.
+  * d/control: Update Vcs-* fields with new Debian Python Team Salsa
+    layout.
+
+  [ Sudip Mukherjee ]
+  * Source only upload.
+
+ -- Sudip Mukherjee <sudipm.mukherjee@gmail.com>  Thu, 24 Sep 2020 12:25:44 +0100
+
+screeninfo (0.6.5-1) unstable; urgency=medium
+
+  * Initial release (Closes: #968834)
+
+ -- Sudip Mukherjee <sudipm.mukherjee@gmail.com>  Sat, 22 Aug 2020 19:17:24 +0100

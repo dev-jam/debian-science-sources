@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = screeninfo
+# Upstream ships no tests in the sdist; import the module and its Linux
+# enumerators instead (they load their libraries only when called).
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c \
+	"import screeninfo, screeninfo.enumerators.xrandr, screeninfo.enumerators.drm"
+
+%:
+	dh $@ --buildsystem=pybuild

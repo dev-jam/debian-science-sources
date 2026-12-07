@@ -45,6 +45,7 @@ Source packages and their versions:
 | `python-qnotifications` | 2.0.6-0+devjam1 |
 | `python-rtcqs` | 0.6.7-2+devjam2 |
 | `qdatamatrix` | 0.1.35-0+devjam1 |
+| `screeninfo` | 0.8.1-0+devjam2 |
 
 ## Building a source package
 

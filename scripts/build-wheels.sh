@@ -38,7 +38,6 @@ ruff|0.17.6|ruff|0.17.6-0+devjam1|libgcc-s1|DROP=ruff/
 fastnumbers|5.2.0|python3-fastnumbers|5.2.0-0+devjam1|libstdc++6 (>= 5), libgcc-s1|DROP=cpp
 psychtoolbox|3.0.22.2|python3-psychtoolbox|3.0.22.2-0+devjam2|python3-numpy|LICENSE_ID=Expat
 ffpyplayer|4.5.4|python3-ffpyplayer|4.5.4-0+devjam2||LICENSE_ID=LGPL-3
-screeninfo|0.8.1|python3-screeninfo|0.8.1-0+devjam1||LICENSE_ID=Expat
 https://github.com/open-cogsci/opensesame-windows-build-scripts/raw/dfa7f182bba75fdb91aa7a2af7a63f82667e878f/libs/expyriment-0.10.0+opensesame2-py3-none-any.whl#sha256=4ba7fd0e837596b687750bf928789e0c7a500e80befc2c8ff25f6405a26abea3|0.10.0+opensesame2|python3-expyriment|0.10.0+opensesame2-0+devjam1|python3-pygame, python3-opengl, python3-numpy|LICENSE_ID=GPL-3
 '
 # expyriment: the snapshot that OpenSesame's own installers use (Expyriment
