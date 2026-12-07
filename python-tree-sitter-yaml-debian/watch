@@ -1,0 +1,7 @@
+version=4
+# The release tags of tree-sitter-grammars/tree-sitter-yaml (vX.Y.Z). The PyPI sdists
+# lack files the build needs (src/scanner.c, src/tree_sitter/*.h or the
+# queries, depending on the grammar).
+opts="filenamemangle=s%(?:.*?)?v(\d[\d.]*)\.tar\.gz%python-tree-sitter-yaml-$1.tar.gz%" \
+  https://github.com/tree-sitter-grammars/tree-sitter-yaml/tags \
+  (?:.*?/)?v(\d[\d.]*)\.tar\.gz

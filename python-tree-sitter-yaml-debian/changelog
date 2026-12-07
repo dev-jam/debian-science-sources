@@ -1,0 +1,11 @@
+python-tree-sitter-yaml (0.7.2-0+devjam2) trixie; urgency=medium
+
+  * Local build of upstream release 0.7.2 for Debian trixie, from the
+    GitHub release tarball (tag v0.7.2); the PyPI sdist lacks files the
+    build needs. The version sorts above the earlier local repack of the
+    wheel (0.7.2-0+devjam1), which this source package replaces.
+  * The generated src/parser.c is used as released (see README.source).
+  * Import test at build time instead of the upstream test, which needs
+    python3-tree-sitter.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 00:45:00 +0100
