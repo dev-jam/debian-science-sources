@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export PYBUILD_NAME = tree_sitter
+# The upstream tests need grammar modules (python3-tree-sitter-* and
+# tree-sitter-rust), which are built from this package. Import the
+# compiled module and create a parser instead.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c \
+	"import tree_sitter; p = tree_sitter.Parser(); assert p.language is None; print(tree_sitter.__version__, tree_sitter.LANGUAGE_VERSION)"
+
+%:
+	dh $@ --buildsystem=pybuild

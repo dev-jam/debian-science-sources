@@ -1,0 +1,21 @@
+python-tree-sitter (0.27.0-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 0.27.0 for Debian trixie, from the
+    PyPI sdist, which includes the Tree-sitter C library in
+    tree_sitter/core (the GitHub release does not). It replaces the
+    earlier local repack of the 0.26.1 wheel (0.26.1-0+devjam1).
+  * 0.27.0 instead of 0.26.1: with 0.26.1 (wheel and source build alike)
+    Python crashed in about 6 of 10 runs after a QueryCursor with a
+    temporary Query had run captures() and another grammar module was
+    imported; with 0.27.0 in none of 100 runs. Parsing alone, as
+    pyqt-code-editor does, did not crash with either.
+  * Binary package name python3-tree-sitter as before (Debian unstable
+    calls its build of py-tree-sitter python3-py-tree-sitter).
+  * The C library stays built into the module, as in the wheel and in
+    Debian's py-tree-sitter 0.26.1+repack-2 (which has no patches to
+    change that); trixie's libtree-sitter is 0.22. Wasm grammar support
+    stays off, so tree_sitter/core/lib/src/wasm-stdlib is not compiled.
+  * Import test at build time instead of the upstream tests, which need
+    the grammar modules.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 01:30:00 +0100

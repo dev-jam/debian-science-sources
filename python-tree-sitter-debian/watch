@@ -1,0 +1,4 @@
+version=4
+opts="searchmode=plain" \
+  https://pypi.org/simple/tree-sitter/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/tree_sitter-(\d[\d.]*)\.tar\.gz
