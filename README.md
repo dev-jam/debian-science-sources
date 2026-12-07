@@ -51,6 +51,7 @@ Source packages and their versions:
 | `python-tree-sitter-html` | 0.23.2-0+devjam2 |
 | `python-tree-sitter-javascript` | 0.25.0-0+devjam2 |
 | `python-tree-sitter-json` | 0.24.8-0+devjam2 |
+| `python-tree-sitter-python` | 0.25.0-0+devjam2 |
 | `qdatamatrix` | 0.1.35-0+devjam1 |
 | `screeninfo` | 0.8.1-0+devjam2 |
 

@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export PYBUILD_NAME = tree_sitter_python
+# The upstream test (bindings/python/tests) needs python3-tree-sitter,
+# which is not in Debian trixie. Load the compiled grammar instead: it is
+# returned as a capsule that python3-tree-sitter turns into a Language.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c \
+	"import os, tree_sitter_python as m; c = m.language(); assert type(c).__name__ == 'PyCapsule', c; assert os.path.isfile(os.path.join(os.path.dirname(m.__file__), 'queries', 'highlights.scm')); print(c)"
+
+%:
+	dh $@ --buildsystem=pybuild

@@ -1,0 +1,28 @@
+Source: python-tree-sitter-python
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all-dev,
+ python3-setuptools,
+ python3-wheel,
+Standards-Version: 4.7.2
+Homepage: https://github.com/tree-sitter/tree-sitter-python
+Vcs-Browser: https://github.com/tree-sitter/tree-sitter-python
+Rules-Requires-Root: no
+
+Package: python3-tree-sitter-python
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+Description: Python grammar for tree-sitter
+ Tree-sitter is a parser generator and incremental parsing library. This
+ module contains the compiled Python grammar and its query files; load it
+ with the Python bindings (python3-tree-sitter):
+ .
+   Parser(Language(tree_sitter_python.language()))
