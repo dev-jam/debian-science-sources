@@ -8,6 +8,10 @@ Build-Depends:
  flit,
  pybuild-plugin-pyproject,
  python3-all,
+ python3-pygments <!nocheck>,
+ python3-pyqt6 <!nocheck>,
+ python3-pytest <!nocheck>,
+ python3-qtpy <!nocheck>,
 Standards-Version: 4.7.2
 Homepage: https://github.com/open-cogsci/sigmund-analyst
 Vcs-Browser: https://github.com/open-cogsci/sigmund-analyst

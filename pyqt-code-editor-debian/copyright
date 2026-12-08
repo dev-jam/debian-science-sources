@@ -1,9 +1,9 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: pyqt_code_editor
 Upstream-Contact: Sebastiaan Mathôt <s.mathot@cogsci.nl>
-Source: https://pypi.org/project/pyqt-code-editor/
-Comment: The PyPI sdist of https://github.com/open-cogsci/sigmund-analyst,
- used unchanged as the orig tarball.
+Source: https://github.com/open-cogsci/sigmund-analyst
+Comment: The GitHub tarball of the upstream tag release/<version>, used
+ unchanged as the orig tarball (the PyPI sdist leaves out the tests).
 
 Files: *
 Copyright: 2025-2026 Sebastiaan Mathôt <s.mathot@cogsci.nl>

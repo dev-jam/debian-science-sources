@@ -1,6 +1,6 @@
 version=4
-# PyPI's simple index; pypi.debian.net did not answer from hypno
-# (2026-12-01).
-opts="searchmode=plain" \
-  https://pypi.org/simple/pyqt-code-editor/ \
-  https://files\.pythonhosted\.org/packages/[^"#]*/pyqt[-_]code[-_]editor-(\d[\d.]*)\.tar\.gz
+# Upstream's release tags (release/X.Y.Z). The PyPI sdist leaves out the
+# tests (pyproject.toml excludes them), so the orig is the tag tarball.
+opts="filenamemangle=s%(?:.*?)?release/(\d[\d.]*)\.tar\.gz%pyqt-code-editor-$1.tar.gz%" \
+  https://github.com/open-cogsci/sigmund-analyst/tags \
+  (?:.*?/)?release/(\d[\d.]*)\.tar\.gz

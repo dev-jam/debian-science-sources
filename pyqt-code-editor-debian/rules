@@ -1,8 +1,12 @@
 #!/usr/bin/make -f
 
 export PYBUILD_NAME = pyqt-code-editor
-# The PyPI sdist ships no tests (upstream excludes testcases/ from it).
-export PYBUILD_DISABLE = test
+# Run upstream's pytest suite from the top directory, as upstream does
+# (tests/ and conftest.py there). The tested modules import qtpy.QtCore,
+# so select PyQt6 and the offscreen platform.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {dir} && QT_API=pyqt6 QT_QPA_PLATFORM=offscreen \
+	PYTHONPATH={build_dir} {interpreter} -m pytest -p no:cacheprovider tests
 
 %:
 	dh $@ --buildsystem=pybuild

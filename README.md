@@ -34,7 +34,7 @@ Source packages and their versions:
 | `opensesame-plugin-psychopy` | 0.8.0-0+devjam1 |
 | `psychopy` | 2027.1.0~git20261126.958ba8f-0+devjam2 |
 | `pyalsaaudio` | 0.11.0-2+devjam1 |
-| `pyqt-code-editor` | 1.2.0-0+devjam1 |
+| `pyqt-code-editor` | 1.2.0-0+devjam2 |
 | `python-bioread` | 2025.5.2-2+devjam2 |
 | `python-expyriment` | 0.10.0+opensesame2-0+devjam2 |
 | `python-fastnumbers` | 5.2.0+ds-0+devjam1 |
