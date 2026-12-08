@@ -7,3 +7,13 @@ export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c "import rtcqs"
 
 %:
 	dh $@ --buildsystem=pybuild
+
+# setuptools does not install the desktop entry and the logo. Upstream's
+# entry already has Exec=rtcqs_gui and Icon=rtcqs, so the logo goes into the
+# hicolor theme under that name. The entry must pass desktop-file-validate.
+execute_after_dh_auto_install:
+	install -D -m 644 rtcqs_logo.svg \
+		debian/python3-rtcqs/usr/share/icons/hicolor/scalable/apps/rtcqs.svg
+	install -D -m 644 rtcqs.desktop \
+		debian/python3-rtcqs/usr/share/applications/rtcqs.desktop
+	desktop-file-validate debian/python3-rtcqs/usr/share/applications/rtcqs.desktop

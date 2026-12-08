@@ -6,6 +6,7 @@ Build-Depends:
  debhelper-compat (= 13),
  dh-sequence-python3,
  pybuild-plugin-pyproject,
+ desktop-file-utils,
  python3-all,
  python3-setuptools,
 Standards-Version: 4.7.2
@@ -27,5 +28,5 @@ Description: Linux audio performance analyzer
  mitigations, swappiness, filesystems, IRQ threading and power management.
  It is inspired by realtimeconfigquickscan.
  .
- rtcqs is the command line program; rtcqs_gui shows the same checks in a
- FreeSimpleGUI window.
+ rtcqs is the command line program; rtcqs_gui, also in the desktop menu,
+ shows the same checks in a FreeSimpleGUI window.

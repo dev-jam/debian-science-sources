@@ -1,9 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rtcqs
 Upstream-Contact: Jeremy Jongepier <jeremy@autostatic.com>
-Source: https://pypi.org/project/rtcqs/
-Comment: The PyPI sdist rtcqs-0.6.7.tar.gz, used unchanged as the orig
- tarball.
+Source: https://codeberg.org/rtcqs/rtcqs
+Comment: The Codeberg tarball of the upstream release tag, used unchanged
+ as the orig tarball (the PyPI sdist leaves out rtcqs.desktop and
+ rtcqs_logo.svg).
 
 Files: *
 Copyright: 2021 Jeremy Jongepier
