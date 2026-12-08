@@ -1,0 +1,3 @@
+# Upstream ships no manual page and has no generator for one; "ruff help"
+# and "ruff <command> --help" document the commands.
+ruff: no-manual-page [usr/bin/ruff]

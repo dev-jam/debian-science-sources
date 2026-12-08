@@ -26,5 +26,5 @@ Description: fast Python linter and code formatter, written in Rust
  code in the style of Black. Upstream presents it as a replacement for
  those tools and autoflake, much faster than each of them.
  .
- Ruff reads its configuration from pyproject.toml, ruff.toml or
- .ruff.toml.
+ Ruff reads its configuration from the files pyproject.toml,
+ ruff.toml and .ruff.toml.

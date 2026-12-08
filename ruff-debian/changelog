@@ -12,6 +12,7 @@ ruff (0.17.6-0+devjam2) trixie; urgency=medium
     .cargo-checksum.json: dh_clean keeps the crates' Cargo.toml.orig, and
     dh_update_autotools_config is not run (jemalloc's config.guess and
     config.sub).
+  * No manual page: upstream has none (lintian override).
   * Ship only /usr/bin/ruff; the wheel repack also had a dist-info
     directory without a Python module.
 
