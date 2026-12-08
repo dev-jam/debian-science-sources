@@ -1,0 +1,4 @@
+ffmpeg7-fifo.patch
+ffmpeg7-channel-layout.patch
+ffmpeg7-removed-fields.patch
+no-setup-requires.patch

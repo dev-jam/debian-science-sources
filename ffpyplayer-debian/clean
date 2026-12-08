@@ -1,0 +1,10 @@
+ffpyplayer/pic.c
+ffpyplayer/threading.c
+ffpyplayer/tools.c
+ffpyplayer/writer.c
+ffpyplayer/player/clock.c
+ffpyplayer/player/core.c
+ffpyplayer/player/decoder.c
+ffpyplayer/player/frame_queue.c
+ffpyplayer/player/player.c
+ffpyplayer/player/queue.c

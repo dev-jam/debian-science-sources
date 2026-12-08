@@ -1,0 +1,18 @@
+ffpyplayer (4.5.4-0+devjam3) trixie; urgency=medium
+
+  * Local build of upstream release 4.5.4 for Debian trixie from the PyPI
+    sdist, against Debian's FFmpeg 7.1 and SDL2. It replaces the local
+    repack of the upstream wheel (python3-ffpyplayer 4.5.4-0+devjam2),
+    which bundled FFmpeg 6.0 built with --enable-nonfree and fdk-aac.
+  * Port to the FFmpeg 7 API (upstream issue #166), after fftools/ffplay.c
+    of FFmpeg n7.1:
+    - ffmpeg7-fifo.patch: AVFifo for the packet queue.
+    - ffmpeg7-channel-layout.patch: AVChannelLayout in the audio code.
+    - ffmpeg7-removed-fields.patch: no pts_correction_* in the status
+      line, AVFMT_NOTIMESTAMPS instead of AVInputFormat.read_seek.
+  * no-setup-requires.patch: build with Debian's cython3.
+  * Run the upstream tests at build time, except test_play (its video is
+    not in the sdist); leave ffpyplayer/tests out of the package, as the
+    wheel did.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 09:20:44 +0100

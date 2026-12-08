@@ -1,0 +1,44 @@
+Source: ffpyplayer
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ cython3,
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ libavcodec-dev,
+ libavdevice-dev,
+ libavfilter-dev,
+ libavformat-dev,
+ libavutil-dev,
+ libpostproc-dev,
+ libsdl2-dev,
+ libswresample-dev,
+ libswscale-dev,
+ pkgconf,
+ pybuild-plugin-pyproject,
+ python3-all-dev,
+ python3-pytest <!nocheck>,
+ python3-setuptools,
+Standards-Version: 4.7.2
+Homepage: https://matham.github.io/ffpyplayer/
+Vcs-Browser: https://github.com/matham/ffpyplayer
+Rules-Requires-Root: no
+
+Package: python3-ffpyplayer
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+Description: FFmpeg based media player and writer for Python
+ ffpyplayer is a Cython binding to the FFmpeg libraries for playing and
+ writing media files. Its MediaPlayer is a port of FFmpeg's ffplay: it
+ hands the decoded video frames to the program, which displays them
+ itself, and plays the audio through SDL2. MediaWriter writes video
+ files, and the pic module converts images between pixel formats with
+ swscale.
+ .
+ This build uses Debian's FFmpeg libraries. Upstream 4.5.4 does not
+ build against FFmpeg 7, which removed the old channel layout and FIFO
+ APIs; this package carries a port to the current APIs.

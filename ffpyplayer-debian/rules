@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export PYBUILD_NAME = ffpyplayer
+# The upstream tests, without test_play: its video (examples/dw11222.mp4
+# in upstream git) is not in the sdist. No sound card in the build chroot.
+export PYBUILD_TEST_ARGS = -p no:cacheprovider -k "not test_play" {build_dir}/ffpyplayer/tests
+export SDL_AUDIODRIVER = dummy
+
+%:
+	dh $@ --buildsystem=pybuild
+
+# The upstream wheel does not install the tests either.
+execute_after_dh_auto_install:
+	rm -rf debian/python3-ffpyplayer/usr/lib/python3*/dist-packages/ffpyplayer/tests

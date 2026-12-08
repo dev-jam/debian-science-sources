@@ -1,0 +1,120 @@
+Description: Use the AVFifo API of FFmpeg 5.1+ for the packet queue
+ FFmpeg 7.0 removed AVFifoBuffer and its functions (av_fifo_alloc,
+ av_fifo_generic_read/write, av_fifo_size, av_fifo_space, av_fifo_grow,
+ av_fifo_freep). The packet queue now uses AVFifo with elements of
+ MyAVPacketList and AV_FIFO_FLAG_AUTO_GROW, as fftools/ffplay.c of FFmpeg
+ n7.1 does; behaviour is unchanged (packet_queue_get still returns -1
+ when it would block and block is 0).
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Bug: https://github.com/matham/ffpyplayer/issues/166
+Forwarded: no
+Last-Update: 2026-12-08
+---
+ ffpyplayer/includes/ffmpeg.pxi | 16 +++++++---------
+ ffpyplayer/player/queue.pxd    |  2 +-
+ ffpyplayer/player/queue.pyx    | 21 +++++----------------
+ 3 files changed, 13 insertions(+), 26 deletions(-)
+
+diff --git a/ffpyplayer/includes/ffmpeg.pxi b/ffpyplayer/includes/ffmpeg.pxi
+index bd6d241..6f8eedb 100644
+--- a/ffpyplayer/includes/ffmpeg.pxi
++++ b/ffpyplayer/includes/ffmpeg.pxi
+@@ -56,15 +56,13 @@ cdef:
+         int64_t avio_tell(AVIOContext *)
+ 
+     extern from "libavutil/fifo.h" nogil:
+-        struct AVFifoBuffer:
+-            uint8_t *buffer
+-        int av_fifo_space(const AVFifoBuffer *)
+-        int av_fifo_grow(AVFifoBuffer *, unsigned int)
+-        int av_fifo_generic_write(AVFifoBuffer *, void *, int, int (*)(void*, void*, int))
+-        AVFifoBuffer *av_fifo_alloc(unsigned int)
+-        int av_fifo_size(const AVFifoBuffer *)
+-        int av_fifo_generic_read(AVFifoBuffer *, void *, int, void (*)(void*, void*, int))
+-        void av_fifo_freep(AVFifoBuffer **)
++        struct AVFifo:
++            pass
++        int AV_FIFO_FLAG_AUTO_GROW
++        AVFifo *av_fifo_alloc2(size_t, size_t, unsigned int)
++        int av_fifo_write(AVFifo *, const void *, size_t)
++        int av_fifo_read(AVFifo *, void *, size_t)
++        void av_fifo_freep2(AVFifo **)
+ 
+     extern from "libavutil/eval.h" nogil:
+         double av_strtod(const char *, char **)
+diff --git a/ffpyplayer/player/queue.pxd b/ffpyplayer/player/queue.pxd
+index e6c0a7a..149d385 100644
+--- a/ffpyplayer/player/queue.pxd
++++ b/ffpyplayer/player/queue.pxd
+@@ -11,7 +11,7 @@ cdef struct MyAVPacketList:
+ cdef class FFPacketQueue(object):
+     cdef:
+         MTGenerator mt_gen
+-        AVFifoBuffer *pkt_list
++        AVFifo *pkt_list
+         int nb_packets
+         int size
+         int64_t duration
+diff --git a/ffpyplayer/player/queue.pyx b/ffpyplayer/player/queue.pyx
+index ddba175..36b939b 100644
+--- a/ffpyplayer/player/queue.pyx
++++ b/ffpyplayer/player/queue.pyx
+@@ -14,7 +14,7 @@ cdef class FFPacketQueue(object):
+         self.nb_packets = self.size = self.serial = 0
+         self.duration = 0
+ 
+-        self.pkt_list = av_fifo_alloc(sizeof(MyAVPacketList))
++        self.pkt_list = av_fifo_alloc2(1, sizeof(MyAVPacketList), AV_FIFO_FLAG_AUTO_GROW)
+         if self.pkt_list == NULL:
+             raise MemoryError
+ 
+@@ -26,7 +26,7 @@ cdef class FFPacketQueue(object):
+             return
+         with nogil:
+             self.packet_queue_flush()
+-            av_fifo_freep(&self.pkt_list)
++            av_fifo_freep2(&self.pkt_list)
+ 
+     cdef int packet_queue_put_private(FFPacketQueue self, AVPacket *pkt) nogil except 1:
+         cdef MyAVPacketList pkt1
+@@ -35,15 +35,10 @@ cdef class FFPacketQueue(object):
+         if self.abort_request:
+             return -1
+ 
+-        if av_fifo_space(self.pkt_list) < sizeof(pkt1):
+-            ret = av_fifo_grow(self.pkt_list, sizeof(pkt1))
+-            if ret < 0:
+-                return ret
+-
+         pkt1.pkt = pkt
+         pkt1.serial = self.serial
+ 
+-        ret = av_fifo_generic_write(self.pkt_list, &pkt1, sizeof(pkt1), NULL)
++        ret = av_fifo_write(self.pkt_list, &pkt1, 1)
+         if ret < 0:
+             return ret
+         self.nb_packets += 1
+@@ -80,10 +75,7 @@ cdef class FFPacketQueue(object):
+         cdef int ret = 0
+ 
+         self.cond.lock()
+-        while av_fifo_size(self.pkt_list) >= sizeof(pkt1):
+-            ret = av_fifo_generic_read(self.pkt_list, &pkt1, sizeof(pkt1), NULL)
+-            if ret < 0:
+-                break
++        while av_fifo_read(self.pkt_list, &pkt1, 1) >= 0:
+             av_packet_free(&pkt1.pkt)
+ 
+         self.nb_packets = 0
+@@ -119,10 +111,7 @@ cdef class FFPacketQueue(object):
+                 ret = -1
+                 break
+ 
+-            if av_fifo_size(self.pkt_list) >= sizeof(pkt1):
+-                ret = av_fifo_generic_read(self.pkt_list, &pkt1, sizeof(pkt1), NULL)
+-                if ret < 0:
+-                    break
++            if av_fifo_read(self.pkt_list, &pkt1, 1) >= 0:
+                 self.nb_packets -= 1
+                 self.size -= pkt1.pkt.size + sizeof(pkt1)
+                 self.duration -= pkt1.pkt.duration

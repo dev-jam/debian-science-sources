@@ -1,0 +1,4 @@
+version=4
+opts="searchmode=plain" \
+  https://pypi.org/simple/ffpyplayer/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/ffpyplayer-(\d[\d.]*)\.tar\.gz

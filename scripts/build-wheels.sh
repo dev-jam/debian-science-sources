@@ -8,7 +8,7 @@
 #
 # Usage: scripts/build-wheels.sh [<package> ...]
 #   Without arguments all packages in the table below; otherwise only the
-#   named ones (Debian package names, e.g. python3-ffpyplayer).
+#   named ones (Debian package names, the third column of the table).
 #   An older .deb of the same package in build/<package>/ is removed, so that
 #   build/ keeps one version per package.
 #
@@ -40,9 +40,13 @@ W2D=$here/scripts/wheel2deb.sh
 # Not here (2026-12-08): ruff, now the source package ruff-debian
 # (0.17.6-0+devjam2: the sdist plus the vendored crates, built with
 # rustc 1.98 from trixie-backports).
+# Not here (2026-12-08): python3-ffpyplayer, now the source package
+# ffpyplayer-debian (4.5.4-0+devjam3: the sdist ported to FFmpeg 7, built
+# against Debian's FFmpeg instead of the wheel's bundled nonfree FFmpeg 6).
+# The table is empty now; the script stays for compiled modules that have
+# no source build yet.
 # wheel|version|package|deb version|extra Depends|options (VAR=value ...)
 TABLE='
-ffpyplayer|4.5.4|python3-ffpyplayer|4.5.4-0+devjam2||LICENSE_ID=LGPL-3
 '
 
 case "${1:-}" in
@@ -50,7 +54,12 @@ case "${1:-}" in
 esac
 
 # The rows to build.
-ROWS=$(printf '%s\n' "$TABLE" | grep '|')
+ROWS=$(printf '%s\n' "$TABLE" | grep '|') || true
+if [ -z "$ROWS" ]; then
+    echo "the table is empty: no wheel packages to build" >&2
+    [ $# -eq 0 ] || { echo "error: $1 is not in the table" >&2; exit 1; }
+    exit 0
+fi
 if [ $# -gt 0 ]; then
     sel=
     for p in "$@"; do

@@ -15,7 +15,7 @@ kept separately.
 | --- | --- |
 | `<source>-debian/` | the `debian/` directory of one source package; unpack the upstream tarball and copy this directory into it as `debian/` |
 | `scripts/build-src.sh` | builds one source package with sbuild for trixie and runs lintian |
-| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, now only ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
+| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian) as .debs; `build-wheels.sh` holds the table of versions and options, empty since ffpyplayer became a source package |
 | `scripts/chroot-tests/` | install tests in a clean trixie chroot (mmdebstrap, unshare mode, no root) |
 | `scripts/step5/` | a test experiment for the PsychoPy backend |
 | `scripts/check-pydeps` | checks a Python dependency closure against apt |
@@ -26,6 +26,7 @@ Source packages and their versions:
 | --- | --- |
 | `datamatrix` | 1.0.20-0+devjam1 |
 | `detect-indent` | 1.0.0-0+devjam1 |
+| `ffpyplayer` | 4.5.4-0+devjam3 |
 | `opensesame-core` | 4.1.25-0+devjam3 |
 | `opensesame-extension-osweb` | 2.2.9.4-0+devjam1 |
 | `opensesame-extension-sigmund` | 1.4.2-0+devjam1 |
