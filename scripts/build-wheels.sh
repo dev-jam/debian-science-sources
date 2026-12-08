@@ -32,10 +32,11 @@ W2D=$here/scripts/wheel2deb.sh
 # python3-tree-sitter-{html,javascript,json,python,toml,yaml}, now the
 # source packages python-tree-sitter-debian (0.27.0) and
 # python-tree-sitter-<grammar>-debian.
+# Not here (2026-12-08): python3-fastnumbers, now the source package
+# python-fastnumbers-debian (5.2.0+ds: the sdist without ipow.hpp).
 # wheel|version|package|deb version|extra Depends|options (VAR=value ...)
 TABLE='
 ruff|0.17.6|ruff|0.17.6-0+devjam1|libgcc-s1|DROP=ruff/
-fastnumbers|5.2.0|python3-fastnumbers|5.2.0-0+devjam1|libstdc++6 (>= 5), libgcc-s1|DROP=cpp
 psychtoolbox|3.0.22.2|python3-psychtoolbox|3.0.22.2-0+devjam2|python3-numpy|LICENSE_ID=Expat
 ffpyplayer|4.5.4|python3-ffpyplayer|4.5.4-0+devjam2||LICENSE_ID=LGPL-3
 '

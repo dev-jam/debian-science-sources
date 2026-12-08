@@ -1,0 +1,6 @@
+version=4
+# Repacked: Files-Excluded in debian/copyright (see README.source);
+# debian/repack.sh gives the same result reproducibly.
+opts="searchmode=plain,repacksuffix=+ds,dversionmangle=s/\+ds$//,compression=xz" \
+  https://pypi.org/simple/fastnumbers/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/fastnumbers-(\d[\d.]*)\.tar\.gz

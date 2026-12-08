@@ -1,0 +1,19 @@
+python-fastnumbers for the dev-jam repository
+---------------------------------------------
+
+The orig tarball is the PyPI sdist without
+include/fastnumbers/third_party/ipow.hpp (Files-Excluded in
+debian/copyright), hence the +ds version. That file says it is "Adapted
+from https://gist.github.com/orlp/3551590"; the gist (2012) states no
+licence, nor do its comments (checked 2026-12-08), so it may not be
+redistributable. debian/patches/ipow-replacement.patch adds an own
+implementation with the same results (see the patch header).
+
+Make the orig tarball reproducibly from the sdist with
+
+  debian/repack.sh fastnumbers-5.2.0.tar.gz fastnumbers-5.2.0+ds.tar.xz
+
+(uscan with the watch file leaves out the same file, but its tarball is
+not byte-identical).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 01:30:00 +0100

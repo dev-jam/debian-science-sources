@@ -15,7 +15,7 @@ kept separately.
 | --- | --- |
 | `<source>-debian/` | the `debian/` directory of one source package; unpack the upstream tarball and copy this directory into it as `debian/` |
 | `scripts/build-src.sh` | builds one source package with sbuild for trixie and runs lintian |
-| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, such as ruff, fastnumbers, psychtoolbox, ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
+| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, such as ruff, psychtoolbox, ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
 | `scripts/chroot-tests/` | install tests in a clean trixie chroot (mmdebstrap, unshare mode, no root) |
 | `scripts/step5/` | a test experiment for the PsychoPy backend |
 | `scripts/check-pydeps` | checks a Python dependency closure against apt |
@@ -36,6 +36,7 @@ Source packages and their versions:
 | `pyqt-code-editor` | 1.2.0-0+devjam1 |
 | `python-bioread` | 2025.5.2-2+devjam2 |
 | `python-expyriment` | 0.10.0+opensesame2-0+devjam2 |
+| `python-fastnumbers` | 5.2.0+ds-0+devjam1 |
 | `python-fileinspector` | 1.0.2-0+devjam1 |
 | `python-freesimplegui` | 5.3.0.post1-1+devjam2 |
 | `python-i2mc` | 2.2.8-1+devjam2 |

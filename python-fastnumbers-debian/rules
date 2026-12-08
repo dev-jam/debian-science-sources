@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/pkg-info.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export PYBUILD_NAME = fastnumbers
+# pybuild would give setuptools-scm the Debian upstream version (with
+# +ds); the module's own version is upstream's.
+export SETUPTOOLS_SCM_PRETEND_VERSION = $(patsubst %+ds,%,$(DEB_VERSION_UPSTREAM))
+# The upstream test suite (pytest with hypothesis), with upstream's
+# "standard" hypothesis profile, as in its CI.
+export PYBUILD_TEST_ARGS = {dir}/tests --hypothesis-profile=standard -p no:cacheprovider
+
+%:
+	dh $@ --buildsystem=pybuild
+
+# setuptools also installs the C++ sources (src/cpp) as a top-level
+# package "cpp"; they are compiled into the module already.
+execute_after_dh_auto_install:
+	rm -rf debian/python3-fastnumbers/usr/lib/python3*/dist-packages/cpp

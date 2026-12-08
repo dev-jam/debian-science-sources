@@ -1,0 +1,65 @@
+Description: own ipow.hpp instead of the one adapted from a gist
+ Upstream's include/fastnumbers/third_party/ipow.hpp says it is
+ "Adapted from https://gist.github.com/orlp/3551590"; that gist (2012)
+ states no licence, nor do its comments, so the file is left out of the
+ +ds orig tarball (Files-Excluded). This adds an own implementation by
+ repeated squaring with the same results: the product in T1's own
+ (wrapping) arithmetic for exponents up to 62, and for 63 and up 1 if
+ base is 1, +-1 if base is -1 (signed T1), else 0. Checked against the
+ original for 412003 bases (unsigned long long and uint64_t, exponents
+ of type uint8_t, unsigned and size_t, 0 to 255): no differences.
+ fastnumbers calls it as ipow(10ULL, n) with a uint32_t n.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-12-08
+
+--- /dev/null
++++ b/include/fastnumbers/third_party/ipow.hpp
+@@ -0,0 +1,47 @@
++#pragma once
++
++// Copyright (C) 2026 Bob Rosbag <debian@bobrosbag.nl>
++// SPDX-License-Identifier: MIT
++//
++// Integer power by repeated squaring, with the results of the earlier
++// ipow.hpp: the product in T1's own (wrapping) arithmetic for exponents
++// up to 62, and for larger exponents 1 if base is 1, +-1 if base is -1
++// (signed T1), else 0.
++
++#include <type_traits>
++
++namespace ipow {
++
++template<
++    typename T1,
++    typename T2,
++    typename std::enable_if_t<
++        std::is_integral_v<T1> && std::is_integral_v<T2>, bool
++    > = true
++>
++inline T1 ipow(T1 base, T2 exp) {
++    if (exp >= 63) {
++        if (base == 1) {
++            return 1;
++        }
++        if constexpr (std::is_signed_v<T1>) {
++            if (base == -1) {
++                return 1 - 2 * (exp & 1);
++            }
++        }
++        return 0;
++    }
++    using U = std::make_unsigned_t<T1>;
++    U b = static_cast<U>(base);
++    U result = 1;
++    while (exp != 0) {
++        if (exp & 1) {
++            result *= b;
++        }
++        exp >>= 1;
++        b *= b;
++    }
++    return static_cast<T1>(result);
++}
++
++}  // namespace ipow

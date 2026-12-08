@@ -1,0 +1,35 @@
+Source: python-fastnumbers
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all-dev,
+ python3-hypothesis <!nocheck>,
+ python3-numpy <!nocheck>,
+ python3-pytest <!nocheck>,
+ python3-setuptools,
+ python3-setuptools-scm,
+ python3-typing-extensions <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://github.com/SethMMorton/fastnumbers
+Vcs-Browser: https://github.com/SethMMorton/fastnumbers
+Rules-Requires-Root: no
+
+Package: python3-fastnumbers
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+Description: fast and clean conversions of strings to numbers
+ fastnumbers converts strings to int or float much faster than the
+ Python built-ins, with control over what happens with invalid input:
+ return it, return a default or call a function, raise an error. It
+ also has drop-in replacements for int() and float(), checks such as
+ check_real() and check_intlike(), and conversion of whole iterables
+ or arrays (try_array).
+ .
+ The functions are written in C++.

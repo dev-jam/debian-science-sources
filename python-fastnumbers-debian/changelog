@@ -1,0 +1,13 @@
+python-fastnumbers (5.2.0+ds-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 5.2.0 for Debian trixie, from the
+    PyPI sdist without include/fastnumbers/third_party/ipow.hpp, which
+    is adapted from a gist without a licence (README.source). It
+    replaces the earlier local repack of the wheel (5.2.0-0+devjam1).
+  * ipow-replacement.patch: own ipow.hpp with the same results.
+  * Keep the module's version 5.2.0 (SETUPTOOLS_SCM_PRETEND_VERSION) and
+    leave out the C++ sources that setuptools installs as a package
+    "cpp", as the wheel repack did.
+  * Run the upstream test suite at build time (pytest, hypothesis).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 01:30:00 +0100
