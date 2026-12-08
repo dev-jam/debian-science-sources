@@ -8,6 +8,7 @@ Build-Depends:
  pybuild-plugin-pyproject,
  python3-all,
  python3-poetry-core,
+ python3-pytest <!nocheck>,
 Standards-Version: 4.7.2
 Homepage: https://github.com/rr-/screeninfo
 Vcs-Browser: https://github.com/rr-/screeninfo

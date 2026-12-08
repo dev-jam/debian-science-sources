@@ -58,7 +58,7 @@ Source packages and their versions:
 | `python-tree-sitter-yaml` | 0.7.2-0+devjam2 |
 | `qdatamatrix` | 0.1.35-0+devjam1 |
 | `ruff` | 0.17.6-0+devjam2 |
-| `screeninfo` | 0.8.1-0+devjam2 |
+| `screeninfo` | 0.8.1-0+devjam3 |
 
 `ruff` has a second orig tarball (component `vendor`, the Rust crates,
 made with `ruff-debian/vendor.sh`) and builds with rustc from

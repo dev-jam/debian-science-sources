@@ -1,4 +1,6 @@
 version=4
-opts="searchmode=plain" \
-  https://pypi.org/simple/screeninfo/ \
-  https://files\.pythonhosted\.org/packages/[^"#]*/screeninfo-(\d[\d.]*)\.tar\.gz
+# Upstream's release tags (X.Y.Z). The PyPI sdist leaves out the tests and
+# CHANGELOG.md, so the orig is the tag tarball.
+opts="filenamemangle=s%(?:.*?)?(\d[\d.]*)\.tar\.gz%screeninfo-$1.tar.gz%" \
+  https://github.com/rr-/screeninfo/tags \
+  (?:.*?/)?(\d[\d.]*)\.tar\.gz

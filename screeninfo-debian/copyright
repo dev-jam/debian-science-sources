@@ -1,9 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: screeninfo
 Upstream-Contact: Marcin Kurczewski <rr-@sakuya.pl>
-Source: https://pypi.org/project/screeninfo/
-Comment: The PyPI sdist screeninfo-0.8.1.tar.gz, used unchanged as the orig
- tarball.
+Source: https://github.com/rr-/screeninfo
+Comment: The GitHub tarball of the upstream tag <version>, used unchanged
+ as the orig tarball (the PyPI sdist leaves out the tests and
+ CHANGELOG.md).
 
 Files: *
 Copyright: 2015 Marcin Kurczewski

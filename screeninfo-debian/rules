@@ -1,11 +1,14 @@
 #!/usr/bin/make -f
 
 export PYBUILD_NAME = screeninfo
-# Upstream ships no tests in the sdist; import the module and its Linux
-# enumerators instead (they load their libraries only when called).
+# Run upstream's pytest suite from the top directory: test_documentation.py
+# reads README.md from there. The enumerators are mocked, so no display or
+# DRM device is needed.
 export PYBUILD_TEST_CUSTOM = 1
-export PYBUILD_TEST_ARGS = cd {build_dir} && {interpreter} -c \
-	"import screeninfo, screeninfo.enumerators.xrandr, screeninfo.enumerators.drm"
+export PYBUILD_TEST_ARGS = cd {dir} && PYTHONPATH={build_dir} {interpreter} -m pytest -p no:cacheprovider tests
 
 %:
 	dh $@ --buildsystem=pybuild
+
+override_dh_installchangelogs:
+	dh_installchangelogs CHANGELOG.md
