@@ -1,0 +1,30 @@
+Source: ruff
+Section: devel
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ cargo (>= 1.98),
+ debhelper-compat (= 13),
+ libstd-rust-dev (>= 1.98),
+ rustc (>= 1.98),
+Standards-Version: 4.7.2
+Homepage: https://docs.astral.sh/ruff/
+Vcs-Browser: https://github.com/astral-sh/ruff
+Rules-Requires-Root: no
+
+Package: ruff
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Static-Built-Using:
+ ${rustc:Static-Built-Using},
+Description: fast Python linter and code formatter, written in Rust
+ Ruff checks Python code with over 900 rules, many of them modelled on
+ Flake8 and its plugins, isort, pyupgrade and pydocstyle, and fixes many
+ of the problems it finds, such as unused imports. "ruff format" formats
+ code in the style of Black. Upstream presents it as a replacement for
+ those tools and autoflake, much faster than each of them.
+ .
+ Ruff reads its configuration from pyproject.toml, ruff.toml or
+ .ruff.toml.

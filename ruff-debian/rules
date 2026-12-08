@@ -1,0 +1,55 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/pkg-info.mk
+include /usr/share/dpkg/buildopts.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# CFLAGS and LDFLAGS for the C code that crates build (jemalloc).
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+# Offline, only the crates in vendor/ (the "vendor" orig component).
+export CARGO_HOME = $(CURDIR)/debian/cargo_home
+CARGO = cargo --frozen --offline
+ifneq (,$(DEB_BUILD_OPTION_PARALLEL))
+CARGO_JOBS = -j$(DEB_BUILD_OPTION_PARALLEL)
+endif
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p $(CARGO_HOME)
+	printf '%s\n' '[source.crates-io]' 'replace-with = "vendored-sources"' '' \
+	    '[source.vendored-sources]' 'directory = "$(CURDIR)/vendor"' \
+	    >$(CARGO_HOME)/config.toml
+
+# Upstream's release profile (fat LTO), as maturin uses for the wheel.
+override_dh_auto_build:
+	$(CARGO) build --release $(CARGO_JOBS) -p ruff
+
+# A smoke test of the built binary: an unused import must give F401,
+# and the formatter must normalise quotes.
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	target/release/ruff --version | grep -qx 'ruff $(DEB_VERSION_UPSTREAM)'
+	mkdir -p debian/smoke
+	printf 'import os\n' >debian/smoke/a.py
+	! target/release/ruff check --no-cache --isolated --output-format json \
+	    debian/smoke/a.py >debian/smoke/check.json
+	grep -q '"code": "F401"' debian/smoke/check.json
+	printf "x = {'a':1}\n" | target/release/ruff format --isolated - \
+	    | grep -qx 'x = {"a": 1}'
+endif
+
+override_dh_auto_install:
+	install -D -m 0755 target/release/ruff debian/ruff/usr/bin/ruff
+
+# Upstream's release profile builds without debug info.
+override_dh_dwz:
+
+override_dh_gencontrol:
+	dh_gencontrol -- -Vrustc:Static-Built-Using="rustc (= $$(dpkg-query -W -f='$${source:Version}' libstd-rust-dev))"
+
+override_dh_auto_clean:
+	rm -rf target debian/cargo_home debian/smoke

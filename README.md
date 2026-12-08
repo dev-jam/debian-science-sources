@@ -15,7 +15,7 @@ kept separately.
 | --- | --- |
 | `<source>-debian/` | the `debian/` directory of one source package; unpack the upstream tarball and copy this directory into it as `debian/` |
 | `scripts/build-src.sh` | builds one source package with sbuild for trixie and runs lintian |
-| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, such as ruff and ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
+| `scripts/wheel2deb.sh`, `scripts/build-wheels.sh` | repackage upstream wheels (compiled modules not in Debian, now only ffpyplayer) as .debs; `build-wheels.sh` holds the table of versions and options |
 | `scripts/chroot-tests/` | install tests in a clean trixie chroot (mmdebstrap, unshare mode, no root) |
 | `scripts/step5/` | a test experiment for the PsychoPy backend |
 | `scripts/check-pydeps` | checks a Python dependency closure against apt |
@@ -56,7 +56,13 @@ Source packages and their versions:
 | `python-tree-sitter-toml` | 0.7.0-0+devjam2 |
 | `python-tree-sitter-yaml` | 0.7.2-0+devjam2 |
 | `qdatamatrix` | 0.1.35-0+devjam1 |
+| `ruff` | 0.17.6-0+devjam2 |
 | `screeninfo` | 0.8.1-0+devjam2 |
+
+`ruff` has a second orig tarball (component `vendor`, the Rust crates,
+made with `ruff-debian/vendor.sh`) and builds with rustc from
+trixie-backports, which `scripts/build-src.sh` does not do; see
+`ruff-debian/README.source`.
 
 ## Building a source package
 

@@ -8,7 +8,7 @@
 #
 # Usage: scripts/build-wheels.sh [<package> ...]
 #   Without arguments all packages in the table below; otherwise only the
-#   named ones (Debian package names, e.g. python3-ffpyplayer ruff).
+#   named ones (Debian package names, e.g. python3-ffpyplayer).
 #   An older .deb of the same package in build/<package>/ is removed, so that
 #   build/ keeps one version per package.
 #
@@ -37,9 +37,11 @@ W2D=$here/scripts/wheel2deb.sh
 # Not here (2026-12-08): python3-psychtoolbox, now Debian's own build: a
 # backport of psychtoolbox-3 3.0.22.3+dfsg-4 from unstable
 # (3.0.22.3+dfsg-4~bpo13+1, only python3-psychtoolbox is published).
+# Not here (2026-12-08): ruff, now the source package ruff-debian
+# (0.17.6-0+devjam2: the sdist plus the vendored crates, built with
+# rustc 1.98 from trixie-backports).
 # wheel|version|package|deb version|extra Depends|options (VAR=value ...)
 TABLE='
-ruff|0.17.6|ruff|0.17.6-0+devjam1|libgcc-s1|DROP=ruff/
 ffpyplayer|4.5.4|python3-ffpyplayer|4.5.4-0+devjam2||LICENSE_ID=LGPL-3
 '
 

@@ -1,0 +1,44 @@
+ruff for the dev-jam repository
+-------------------------------
+
+The source has two orig tarballs:
+
+  ruff_0.17.6.orig.tar.gz          the PyPI sdist ruff-0.17.6.tar.gz as it is
+  ruff_0.17.6.orig-vendor.tar.xz   the Rust crates of Cargo.lock (vendor/)
+
+The build is offline: debian/rules points Cargo at vendor/ (a
+"vendored-sources" replacement for crates.io in $CARGO_HOME/config.toml)
+and builds with --frozen --offline. Make the vendor component from the
+sdist with
+
+  debian/vendor.sh ruff-0.17.6.tar.gz ruff_0.17.6.orig-vendor.tar.xz
+
+It needs network access to crates.io and gives the same tarball each time
+(sha256 090a74f1a03b076c5d9084afa390cf516b5e699dca676f46330f212e71c0b891
+for 0.17.6). It applies debian/patches/cargo-lock-sdist.patch first,
+because the sdist's Cargo.lock lists the crates of the whole workspace and
+"cargo vendor --locked" refuses it, and it deletes the prebuilt libraries
+and objects some crates carry (Windows import libraries, wasm objects,
+wit-component's libdl.so stub; none is used on Linux), with their entries
+in .cargo-checksum.json.
+
+For a new upstream version: download the sdist, refresh
+cargo-lock-sdist.patch (prune the lock with "cargo metadata" on a copy of
+the sdist, which removes the entries Cargo does not need), run vendor.sh,
+then regenerate the vendor stanzas of debian/copyright with
+
+  debian/copyright-vendor.py vendor debian/copyright
+
+in the unpacked source; it stops if a licence lacks a License paragraph.
+Check EXTRA and COMMENTS in that script against the new crates (bundled C
+code under another licence, third-party notices).
+
+Upstream asks for Rust 1.98 (rust-version in Cargo.toml); trixie has
+1.85, so the package is built with rustc and cargo from trixie-backports:
+sbuild -d trixie with trixie-backports as extra repository and an apt pin
+"Package: src:rustc / Pin: release n=trixie-backports / Pin-Priority:
+990" in the chroot (as bpo-build --from-backports=rustc writes it), since
+the "apt" resolver only installs candidate versions. The binary links the
+Rust standard library statically, hence Static-Built-Using: rustc.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 12:00:00 +0100

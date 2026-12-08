@@ -1,0 +1,6 @@
+version=4
+# Only the main tarball: the "vendor" component is made with
+# debian/vendor.sh from the sdist (see README.source).
+opts="searchmode=plain" \
+  https://pypi.org/simple/ruff/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/ruff-(\d[\d.]*)\.tar\.gz
