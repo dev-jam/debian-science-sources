@@ -1,3 +1,10 @@
+python-rtcqs (0.6.7-2+devjam4) trixie; urgency=medium
+
+  * Desktop entry: keep one main category (System, plus Monitor) instead of
+    System and Utility, so rtcqs is listed once in the menu.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 08 Dec 2026 21:00:43 +0100
+
 python-rtcqs (0.6.7-2+devjam3) trixie; urgency=medium
 
   * Use the Codeberg tarball of the upstream release tag as the orig
