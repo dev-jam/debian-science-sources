@@ -18,6 +18,15 @@ endif
 %:
 	dh $@
 
+# Cargo checks every vendored file against the crate's .cargo-checksum.json,
+# so vendor/ must stay as it is: dh_clean would delete the crates'
+# Cargo.toml.orig (*.orig), and dh_update_autotools_config would replace
+# jemalloc's build-aux/config.guess and config.sub.
+override_dh_clean:
+	dh_clean -XCargo.toml.orig
+
+override_dh_update_autotools_config:
+
 override_dh_auto_configure:
 	mkdir -p $(CARGO_HOME)
 	printf '%s\n' '[source.crates-io]' 'replace-with = "vendored-sources"' '' \

@@ -8,7 +8,10 @@ The source has two orig tarballs:
 
 The build is offline: debian/rules points Cargo at vendor/ (a
 "vendored-sources" replacement for crates.io in $CARGO_HOME/config.toml)
-and builds with --frozen --offline. Make the vendor component from the
+and builds with --frozen --offline. Cargo checks every file in vendor/
+against the crate's .cargo-checksum.json, so debian/rules keeps dh_clean
+off the crates' Cargo.toml.orig and skips dh_update_autotools_config
+(jemalloc's config.guess and config.sub). Make the vendor component from the
 sdist with
 
   debian/vendor.sh ruff-0.17.6.tar.gz ruff_0.17.6.orig-vendor.tar.xz

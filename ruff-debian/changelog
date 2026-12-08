@@ -8,6 +8,10 @@ ruff (0.17.6-0+devjam2) trixie; urgency=medium
     members that the sdist leaves out, so that cargo works offline.
   * Build with rustc and cargo 1.98 from trixie-backports (upstream asks
     for Rust 1.98), with upstream's release profile, as the wheel is.
+  * Leave vendor/ as it is, since cargo checks it against the crates'
+    .cargo-checksum.json: dh_clean keeps the crates' Cargo.toml.orig, and
+    dh_update_autotools_config is not run (jemalloc's config.guess and
+    config.sub).
   * Ship only /usr/bin/ruff; the wheel repack also had a dist-info
     directory without a Python module.
 
